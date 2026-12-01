@@ -27,4 +27,10 @@ app.use((error, _req, res, _next) => {
 });
 
 const PORT = process.env.PORT || 5000;
-connectDB().then(() => app.listen(PORT, () => console.log(`API listening on port ${PORT}`)));
+if (require.main === module) {
+  connectDB()
+    .then(() => app.listen(PORT, () => console.log(`API listening on port ${PORT}`)))
+    .catch(() => process.exit(1));
+}
+
+module.exports = app;

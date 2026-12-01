@@ -1,6 +1,7 @@
 const mongoose = require("mongoose");
 
 let memoryFallback = false;
+let connectionPromise;
 
 async function connectDB() {
   const uri = process.env.MONGODB_URI;
@@ -10,14 +11,20 @@ async function connectDB() {
     memoryFallback = true;
     return;
   }
-  try {
-    await mongoose.connect(uri);
-    memoryFallback = false;
-    console.log("MongoDB connected");
-  } catch (error) {
-    console.error("MongoDB connection failed:", error.message);
-    process.exit(1);
+  if (mongoose.connection.readyState === 1) return;
+  if (!connectionPromise) {
+    connectionPromise = mongoose.connect(uri)
+      .then(() => {
+        memoryFallback = false;
+        console.log("MongoDB connected");
+      })
+      .catch((error) => {
+        connectionPromise = null;
+        console.error("MongoDB connection failed:", error.message);
+        throw error;
+      });
   }
+  await connectionPromise;
 }
 
 connectDB.isMemoryFallback = () => memoryFallback;

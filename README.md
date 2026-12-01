@@ -88,6 +88,14 @@ Make several meaningful commits as you develop (rather than a single upload), fo
 6. Add validation and project documentation
 
 ## Deployment
+### Vercel
+1. Import this repository in Vercel with the repository root as the project root.
+2. Add `MONGODB_URI` in the project's Environment Variables for the environments you will deploy. Do not commit the URI.
+3. Deploy. The root `vercel.json` builds the Vite frontend and routes `/tasks` requests to the serverless Express API.
+
+The API returns `503` until `MONGODB_URI` is configured. The frontend and API share the same origin, so `VITE_API_URL` is not required.
+
+### Render
 This repository includes a Render Blueprint for deploying the frontend and API together:
 
 1. In Render, create a new Blueprint Instance and select this GitHub repository.
