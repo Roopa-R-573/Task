@@ -49,14 +49,14 @@ function App() {
 
   async function changeStatus(id, status) {
     try {
-      await api.patch(`/${id}`, { status });
+      await api.patch("/", { status }, { params: { taskId: id } });
       await fetchTasks();
     } catch (err) { setError(err.response?.data?.message || "Unable to update task."); }
   }
 
   async function deleteTask(id) {
     if (!window.confirm("Delete this task?")) return;
-    try { await api.delete(`/${id}`); await fetchTasks(); }
+    try { await api.delete("/", { params: { taskId: id } }); await fetchTasks(); }
     catch (err) { setError(err.response?.data?.message || "Unable to delete task."); }
   }
 
