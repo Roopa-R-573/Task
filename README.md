@@ -90,10 +90,10 @@ Make several meaningful commits as you develop (rather than a single upload), fo
 ## Deployment
 ### Vercel
 1. Import this repository in Vercel with the repository root as the project root.
-2. Add `MONGODB_URI` in the project's Environment Variables for the environments you will deploy. Do not commit the URI.
+2. For persistent tasks, add `MONGODB_URI` in the project's Environment Variables for the environments you will deploy. Do not commit the URI.
 3. Deploy. The root `vercel.json` builds the Vite frontend and routes `/tasks` requests to the serverless Express API.
 
-The API returns `503` until `MONGODB_URI` is configured. The frontend and API share the same origin, so `VITE_API_URL` is not required.
+Without `MONGODB_URI`, the API uses temporary in-memory storage; tasks may be lost when Vercel restarts the function. The frontend and API share the same origin, so `VITE_API_URL` is not required.
 
 ### Render
 This repository includes a Render Blueprint for deploying the frontend and API together:
@@ -105,4 +105,4 @@ This repository includes a Render Blueprint for deploying the frontend and API t
 Render provides `PORT` automatically. For local development, the frontend continues to use `http://localhost:5000` unless `VITE_API_URL` is set.
 
 ## Notes
-This project uses MongoDB. If MongoDB Atlas is not configured, the backend starts but task endpoints won't persist or work until the database connection is configured.
+This project uses MongoDB for persistent tasks. Without MongoDB configured, the backend uses temporary in-memory storage that does not persist across restarts.

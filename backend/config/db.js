@@ -7,7 +7,7 @@ async function connectDB() {
   const uri = process.env.MONGODB_URI;
   if (!uri) {
     console.warn("MONGODB_URI is missing. API is running without database connection.");
-    console.warn("Using the built-in memory store for local development.");
+    console.warn("Using the in-memory task store. Data may be lost when the process restarts.");
     memoryFallback = true;
     return;
   }
