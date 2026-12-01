@@ -88,7 +88,13 @@ Make several meaningful commits as you develop (rather than a single upload), fo
 6. Add validation and project documentation
 
 ## Deployment
-Deploy backend to Render (set `MONGODB_URI` environment variable and `PORT` is provided by Render). Deploy frontend to Netlify or Vercel and set `VITE_API_URL` to your deployed backend origin. Configure backend CORS to allow your deployed frontend origin before production deployment.
+This repository includes a Render Blueprint for deploying the frontend and API together:
+
+1. In Render, create a new Blueprint Instance and select this GitHub repository.
+2. Before deploying, set `MONGODB_URI` to your MongoDB Atlas connection string in Render's environment settings. Keep it private; do not commit it.
+3. Deploy the Blueprint. Render builds the frontend and serves it from the Express app; the frontend calls the API on the same origin.
+
+Render provides `PORT` automatically. For local development, the frontend continues to use `http://localhost:5000` unless `VITE_API_URL` is set.
 
 ## Notes
 This project uses MongoDB. If MongoDB Atlas is not configured, the backend starts but task endpoints won't persist or work until the database connection is configured.
