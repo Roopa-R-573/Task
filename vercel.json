@@ -4,6 +4,6 @@
   "outputDirectory": "frontend/dist",
   "rewrites": [
     { "source": "/tasks", "destination": "/api/tasks" },
-    { "source": "/tasks/:id", "destination": "/api/tasks/:id" }
+    { "source": "/tasks/:id", "destination": "/api/tasks?taskId=:id" }
   ]
 }
