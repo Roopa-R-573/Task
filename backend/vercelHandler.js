@@ -1,5 +1,5 @@
-const app = require("../backend/server");
-const connectDB = require("../backend/config/db");
+const app = require("./server");
+const connectDB = require("./config/db");
 
 module.exports = async function handler(req, res) {
   try {
