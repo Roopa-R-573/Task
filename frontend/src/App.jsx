@@ -19,7 +19,7 @@ function App() {
     setError("");
     try {
       const params = filter === "all" ? {} : { status: filter };
-      const { data } = await api.get("/", { params });
+      const { data } = await api.get("", { params });
       setTasks(data);
     } catch (err) {
       setError(err.response?.data?.message || "Could not load tasks. Check that the backend is running.");
@@ -40,7 +40,7 @@ function App() {
     if (!title.trim()) return;
     setSaving(true); setError("");
     try {
-      await api.post("/", { title: title.trim(), dueDate: dueDate || null });
+      await api.post("", { title: title.trim(), dueDate: dueDate || null });
       setTitle(""); setDueDate("");
       await fetchTasks();
     } catch (err) { setError(err.response?.data?.message || "Unable to add task."); }
@@ -49,14 +49,14 @@ function App() {
 
   async function changeStatus(id, status) {
     try {
-      await api.patch("/", { status }, { params: { taskId: id } });
+      await api.patch("", { status }, { params: { taskId: id } });
       await fetchTasks();
     } catch (err) { setError(err.response?.data?.message || "Unable to update task."); }
   }
 
   async function deleteTask(id) {
     if (!window.confirm("Delete this task?")) return;
-    try { await api.delete("/", { params: { taskId: id } }); await fetchTasks(); }
+    try { await api.delete("", { params: { taskId: id } }); await fetchTasks(); }
     catch (err) { setError(err.response?.data?.message || "Unable to delete task."); }
   }
 

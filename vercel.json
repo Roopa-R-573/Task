@@ -3,7 +3,6 @@
   "buildCommand": "npm run build",
   "outputDirectory": "frontend/dist",
   "rewrites": [
-    { "source": "/tasks", "destination": "/api/tasks" },
-    { "source": "/tasks/:path*", "destination": "/api/tasks" }
+    { "source": "/tasks", "destination": "/api/tasks" }
   ]
 }
